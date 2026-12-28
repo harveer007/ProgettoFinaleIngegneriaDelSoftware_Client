@@ -26,7 +26,7 @@ tasks.withType<JavaCompile> {
 
 application {
     mainModule.set("org.example.progettofinale_client")
-    mainClass.set("org.example.progettofinale_client.HelloApplication")
+    mainClass.set("org.example.progettofinale_client.Launcher")
 }
 
 javafx {
@@ -37,6 +37,8 @@ javafx {
 dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter-api:$junitVersion")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:$junitVersion")
+
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.21.10")
 }
 
 tasks.withType<Test> {
