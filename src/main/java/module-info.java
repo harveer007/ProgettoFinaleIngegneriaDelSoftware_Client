@@ -4,8 +4,14 @@ module org.example.progettofinale_client {
 
     requires com.fasterxml.jackson.core;
     requires com.fasterxml.jackson.databind;
+    requires java.desktop;
 
     opens org.example.progettofinale_client.network to com.fasterxml.jackson.databind;
-    exports org.example.progettofinale_client;
     opens org.example.progettofinale_client to com.fasterxml.jackson.databind, javafx.fxml;
+
+    exports org.example.progettofinale_client;
+    exports org.example.progettofinale_client.ui.appEntryPoint;
+    opens org.example.progettofinale_client.ui.appEntryPoint to com.fasterxml.jackson.databind, javafx.fxml;
+    exports org.example.progettofinale_client.ui.login;
+    opens org.example.progettofinale_client.ui.login to com.fasterxml.jackson.databind, javafx.fxml;
 }
