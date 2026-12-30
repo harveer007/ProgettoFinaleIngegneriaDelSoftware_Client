@@ -10,8 +10,13 @@ module org.example.progettofinale_client {
     opens org.example.progettofinale_client to com.fasterxml.jackson.databind, javafx.fxml;
 
     exports org.example.progettofinale_client;
+    exports org.example.progettofinale_client.network;
     exports org.example.progettofinale_client.ui.appEntryPoint;
     opens org.example.progettofinale_client.ui.appEntryPoint to com.fasterxml.jackson.databind, javafx.fxml;
     exports org.example.progettofinale_client.ui.login;
     opens org.example.progettofinale_client.ui.login to com.fasterxml.jackson.databind, javafx.fxml;
+    exports org.example.progettofinale_client.ui.sidebar;
+    opens org.example.progettofinale_client.ui.sidebar to com.fasterxml.jackson.databind, javafx.fxml;
+    exports org.example.progettofinale_client.ui.products;
+    opens org.example.progettofinale_client.ui.products to com.fasterxml.jackson.databind, javafx.fxml;
 }

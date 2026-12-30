@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/27.0.1.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.progettofinale_client.ui.products.ProductsController"
+      spacing="15"
+      style="-fx-background-color: #F1F4F8; -fx-padding: 25;">
+   <VBox spacing="5">
+      <Label text="Products"
+             style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+      <Label text="Browse our available products"
+             style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+   </VBox>
+   <ScrollPane fitToWidth="true"
+               VBox.vgrow="ALWAYS"
+               hbarPolicy="NEVER"
+               style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-color: transparent;">
+      <content>
+         <VBox fx:id="productsVBox"
+               spacing="12"
+               fillWidth="true"
+               style="-fx-padding: 5;"/>
+      </content>
+   </ScrollPane>
+</VBox>
