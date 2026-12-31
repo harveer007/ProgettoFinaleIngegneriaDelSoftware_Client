@@ -22,4 +22,14 @@ public class MainViewModel {
         this.screen.set(screen);
     }
 
+    public void onLogout() {
+        try{
+            Network.getInstance().logout();
+        } catch (Exception e) {
+            setCurrentScreen(Screen.Login);
+        }
+        username.set(null);
+        setCurrentScreen(Screen.Login);
+    }
+
 }

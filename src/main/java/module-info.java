@@ -19,4 +19,8 @@ module org.example.progettofinale_client {
     opens org.example.progettofinale_client.ui.sidebar to com.fasterxml.jackson.databind, javafx.fxml;
     exports org.example.progettofinale_client.ui.products;
     opens org.example.progettofinale_client.ui.products to com.fasterxml.jackson.databind, javafx.fxml;
+    exports org.example.progettofinale_client.ui.myOrders;
+    opens org.example.progettofinale_client.ui.myOrders to com.fasterxml.jackson.databind, javafx.fxml;
+    exports org.example.progettofinale_client.ui.addProduct;
+    opens org.example.progettofinale_client.ui.addProduct to com.fasterxml.jackson.databind, javafx.fxml;
 }

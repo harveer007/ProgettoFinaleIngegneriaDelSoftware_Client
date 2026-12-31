@@ -7,8 +7,12 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import org.example.progettofinale_client.ui.addProduct.AddProductController;
+import org.example.progettofinale_client.ui.addProduct.AddProductViewModel;
 import org.example.progettofinale_client.ui.login.LoginController;
 import org.example.progettofinale_client.ui.login.LoginViewModel;
+import org.example.progettofinale_client.ui.myOrders.MyOrdersController;
+import org.example.progettofinale_client.ui.myOrders.MyOrdersViewModel;
 import org.example.progettofinale_client.ui.products.ProductsController;
 import org.example.progettofinale_client.ui.products.ProductsViewModel;
 import org.example.progettofinale_client.ui.sidebar.SidebarController;
@@ -32,6 +36,23 @@ public class ViewManager extends Application {
                 case Screen.Products -> {
                     try{
                         productsScreen(primaryStage, mainVM::setCurrentScreen, new ProductsViewModel());
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
+                case Screen.MyOrders -> {
+                    try{
+                        myOrdersScreen(primaryStage, mainVM::setCurrentScreen, new MyOrdersViewModel());
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
+                case Screen.Logout -> {
+                    mainVM.onLogout();
+                }
+                case Screen.AddProduct -> {
+                    try{
+                        addProductScreen(primaryStage, mainVM::setCurrentScreen, new AddProductViewModel());
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
@@ -64,6 +85,7 @@ public class ViewManager extends Application {
     private void productsScreen(Stage primaryStage, Consumer<Screen> setScreen, ProductsViewModel ProductsVM) throws Exception {
         FXMLLoader sidebarLoader = new FXMLLoader(ViewManager.class.getResource("/org/example/progettofinale_client/sidebar-view.fxml"));
         FXMLLoader centerLoader = new FXMLLoader(ViewManager.class.getResource("/org/example/progettofinale_client/products-view.fxml"));
+        centerLoader.setController(new ProductsController(ProductsVM));
         sidebarLoader.setControllerFactory(param -> new SidebarController(setScreen));
         centerLoader.setControllerFactory(param -> new ProductsController(ProductsVM));
         BorderPane root = (BorderPane) primaryStage.getScene().getRoot();
@@ -73,6 +95,36 @@ public class ViewManager extends Application {
         root.setBottom(null);
         root.setRight(null);
         primaryStage.setTitle("Products");
+    }
+
+    private void myOrdersScreen(Stage primaryStage, Consumer<Screen> setScreen, MyOrdersViewModel ordersVM) throws Exception {
+        FXMLLoader sidebarLoader = new FXMLLoader(ViewManager.class.getResource("/org/example/progettofinale_client/sidebar-view.fxml"));
+        FXMLLoader centerLoader = new FXMLLoader(ViewManager.class.getResource("/org/example/progettofinale_client/products-view.fxml"));
+        centerLoader.setController(new MyOrdersController(ordersVM));
+        sidebarLoader.setControllerFactory(param -> new SidebarController(setScreen));
+        centerLoader.setControllerFactory(param -> new MyOrdersController(ordersVM));
+        BorderPane root = (BorderPane) primaryStage.getScene().getRoot();
+        root.setLeft(sidebarLoader.load());
+        root.setCenter(centerLoader.load());
+        root.setTop(null);
+        root.setBottom(null);
+        root.setRight(null);
+        primaryStage.setTitle("My Orders");
+    }
+
+    private void addProductScreen(Stage primaryStage, Consumer<Screen> setScreen, AddProductViewModel addProductVM) throws Exception {
+        FXMLLoader sidebarLoader = new FXMLLoader(ViewManager.class.getResource("/org/example/progettofinale_client/sidebar-view.fxml"));
+        FXMLLoader centerLoader = new FXMLLoader(ViewManager.class.getResource("/org/example/progettofinale_client/addProduct-view.fxml"));
+        centerLoader.setController(new AddProductController(addProductVM));
+        sidebarLoader.setControllerFactory(param -> new SidebarController(setScreen));
+        centerLoader.setControllerFactory(param -> new AddProductController(addProductVM));
+        BorderPane root = (BorderPane) primaryStage.getScene().getRoot();
+        root.setLeft(sidebarLoader.load());
+        root.setCenter(centerLoader.load());
+        root.setTop(null);
+        root.setBottom(null);
+        root.setRight(null);
+        primaryStage.setTitle("Add Product");
     }
 
 }

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="15" style="-fx-background-color: #F1F4F8; -fx-padding: 25;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+    <VBox spacing="5">
+        <Label style="-fx-font-size: 26px;                       -fx-font-weight: bold;                       -fx-text-fill: #1E293B;" text="Add Product" />
+        <Label style="-fx-font-size: 13px;                       -fx-text-fill: #64748B;" text="Add a new product to the store" />
+    </VBox>
+   <StackPane VBox.vgrow="ALWAYS">
+      <children>
+          <VBox maxHeight="-Infinity" maxWidth="450.0" spacing="15" style="-fx-padding: 20;                  -fx-background-color: white;                  -fx-background-radius: 10;">
+              <VBox spacing="5">
+                  <Label style="-fx-font-weight: bold;                           -fx-text-fill: #334155;" text="Product Name" />
+                  <TextField fx:id="nameField" maxWidth="Infinity" promptText="Enter product name" />
+              </VBox>
+              <VBox spacing="5">
+                  <Label style="-fx-font-weight: bold;                           -fx-text-fill: #334155;" text="Price (€)" />
+                  <TextField fx:id="priceField" maxWidth="Infinity" promptText="Enter product price" />
+              </VBox>
+              <VBox spacing="5">
+                  <Label style="-fx-font-weight: bold;                           -fx-text-fill: #334155;" text="Stock" />
+                  <TextField fx:id="stockField" maxWidth="Infinity" promptText="Enter available quantity" />
+              </VBox>
+              <Label fx:id="errorLabel" managed="false" style="-fx-text-fill: #DC2626;                       -fx-font-size: 12px;" text="" visible="false" wrapText="true" />
+              <Button fx:id="addButton" maxWidth="Infinity" onAction="#onAddProduct" style="-fx-background-color: #2563EB;                        -fx-text-fill: white;                        -fx-font-weight: bold;                        -fx-padding: 10 18;                        -fx-background-radius: 6;" text="Add Product" />
+          </VBox>
+      </children>
+   </StackPane>
+</VBox>

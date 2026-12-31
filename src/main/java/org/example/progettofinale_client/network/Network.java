@@ -72,9 +72,9 @@ public class Network {
         return mapper.readValue(response, new TypeReference<ServerResponse<String>>(){});
     }
 
-    public synchronized ServerResponse<List<Product>> addProduct(Product product) throws IOException {
+    public synchronized ServerResponse<String> addProduct(Product product) throws IOException {
         String response = sendRequest("POST$addProduct/|" + mapper.writeValueAsString(product));
-        return mapper.readValue(response, new TypeReference<ServerResponse<List<Product>>>(){});
+        return mapper.readValue(response, new TypeReference<ServerResponse<String>>(){});
     }
 
 }

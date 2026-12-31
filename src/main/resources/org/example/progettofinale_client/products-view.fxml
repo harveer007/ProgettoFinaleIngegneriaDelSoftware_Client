@@ -5,15 +5,29 @@
 
 <VBox xmlns="http://javafx.com/javafx/27.0.1.1"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.example.progettofinale_client.ui.products.ProductsController"
       spacing="15"
       style="-fx-background-color: #F1F4F8; -fx-padding: 25;">
-   <VBox spacing="5">
-      <Label text="Products"
-             style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
-      <Label text="Browse our available products"
-             style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
-   </VBox>
+   <HBox alignment="CENTER_LEFT" spacing="15">
+      <VBox spacing="5" HBox.hgrow="ALWAYS">
+         <Label fx:id="titleLabel"
+                text="Products"
+                style="-fx-font-size: 26px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #1E293B;"/>
+         <Label fx:id="subTitleLabel"
+                text="Browse our available products"
+                style="-fx-font-size: 13px;
+                      -fx-text-fill: #64748B;"/>
+      </VBox>
+      <Button fx:id="refreshButton"
+              text="Refresh"
+              onAction="#onRefresh"
+              style="-fx-background-color: #2563EB;
+                   -fx-text-fill: white;
+                   -fx-font-weight: bold;
+                   -fx-padding: 10 18;
+                   -fx-background-radius: 6;"/>
+   </HBox>
    <ScrollPane fitToWidth="true"
                VBox.vgrow="ALWAYS"
                hbarPolicy="NEVER"
