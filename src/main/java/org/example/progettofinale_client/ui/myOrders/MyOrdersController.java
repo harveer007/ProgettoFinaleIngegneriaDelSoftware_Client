@@ -11,6 +11,11 @@ import org.example.progettofinale_client.network.ServerResponse;
 
 import java.util.List;
 
+/**
+ * Controller for the My Orders view.
+ * This class handles the UI interactions and displays user's purchased products, allowing them to return items if desired.
+ * It communicates with the MyOrdersViewModel to load purchased products or return products.
+**/
 public class MyOrdersController {
     @FXML
     private Label titleLabel;
@@ -21,6 +26,10 @@ public class MyOrdersController {
     @FXML
     private Button refreshButton;
 
+    /**
+     * We use the same fxml file we used for the Products screen, so we need to change the title and the subtitle of the screen.
+     * It also loads the purchased products.
+    **/
     @FXML
     public void initialize() {
         titleLabel.setText("My Orders");
@@ -28,18 +37,32 @@ public class MyOrdersController {
         loadOrders();
     }
 
+    /**
+     * This method is called when the user clicks the refresh button
+    **/
     @FXML
     public void onRefresh() {
         refreshButton.setDisable(true);
         loadOrders();
     }
 
+    /**
+     * ViewModel for the My Orders Screen. It handles the business logic and communicates with the server.
+    **/
     private final MyOrdersViewModel ordersVM;
 
+    /**
+     * Constructor for the MyOrdersController class.
+     * @param ordersVM The ViewModel for the My Orders screen.
+    **/
     public MyOrdersController(MyOrdersViewModel ordersVM) {
         this.ordersVM = ordersVM;
     }
 
+    /**
+     * Loads the purchased products from the server and displays them in the UI.
+     * It inserts every purchased product into the VBox as a card, using {@link MyOrdersCardController} to handle the UI for each product.
+    **/
     public void loadOrders() {
         productsVBox.getChildren().clear();
         Task<ServerResponse<List<Product>>> task = new Task<ServerResponse<List<Product>>>() {

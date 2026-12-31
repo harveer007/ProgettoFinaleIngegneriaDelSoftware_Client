@@ -2,7 +2,6 @@ package org.example.progettofinale_client.ui.appEntryPoint;
 
 import javafx.application.Application;
 import javafx.beans.property.StringProperty;
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
@@ -17,18 +16,23 @@ import org.example.progettofinale_client.ui.products.ProductsController;
 import org.example.progettofinale_client.ui.products.ProductsViewModel;
 import org.example.progettofinale_client.ui.sidebar.SidebarController;
 
+import java.io.IOException;
 import java.util.function.Consumer;
 
 
+/**
+ * The ViewManager class is responsible for managing the different screens of the application.
+ * It loads the appropriate FXML files and sets up the UI components for each screen.
+**/
 public class ViewManager extends Application {
     @Override
-    public void start(Stage primaryStage) throws Exception {
+    public void start(Stage primaryStage) throws IOException {
         MainViewModel mainVM = new MainViewModel();
         mainVM.getCurrentScreen().addListener((observable, oldValue, newValue) -> {
             switch (newValue) {
                 case Screen.Login -> {
                     try{
-                        loginScreen(primaryStage, mainVM.usernameProperty(), new LoginViewModel( () -> { mainVM.setCurrentScreen(Screen.Products); }));
+                        loginScreen(primaryStage, new LoginViewModel( () -> { mainVM.setCurrentScreen(Screen.Products); }));
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
@@ -67,12 +71,18 @@ public class ViewManager extends Application {
         primaryStage.setMinHeight(600);
         primaryStage.setMinWidth(800);
         primaryStage.show();
-        loginScreen(primaryStage, mainVM.usernameProperty(), new LoginViewModel(() -> { mainVM.setCurrentScreen(Screen.Products); }));
+        loginScreen(primaryStage, new LoginViewModel(() -> { mainVM.setCurrentScreen(Screen.Products); }));
     }
 
-    private void loginScreen(Stage primaryStage, StringProperty username, LoginViewModel loginVM) throws Exception {
+    /**
+     * Loads the login screen into the primary stage.
+     * @param primaryStage the main stage of the application
+     * @param loginVM the ViewModel for the login screen
+     * @throws IOException if the FXML file cannot be loaded
+    **/
+    private void loginScreen(Stage primaryStage, LoginViewModel loginVM) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(ViewManager.class.getResource("/org/example/progettofinale_client/login-view.fxml"));
-        fxmlLoader.setControllerFactory(param -> new LoginController(loginVM,username) );
+        fxmlLoader.setControllerFactory(param -> new LoginController(loginVM) );
         BorderPane root = (BorderPane) primaryStage.getScene().getRoot();
         root.setLeft(null);
         root.setCenter(fxmlLoader.load());
@@ -82,7 +92,14 @@ public class ViewManager extends Application {
         primaryStage.setTitle("Login");
     }
 
-    private void productsScreen(Stage primaryStage, Consumer<Screen> setScreen, ProductsViewModel ProductsVM) throws Exception {
+    /**
+     * Loads the products screen into the primary stage.
+     * @param primaryStage the main stage of the application
+     * @param setScreen a function to change the current screen to one of the {@link Screen} enum values
+     * @param ProductsVM the ViewModel for the products screen
+     * @throws IOException if the FXML file cannot be loaded
+    **/
+    private void productsScreen(Stage primaryStage, Consumer<Screen> setScreen, ProductsViewModel ProductsVM) throws IOException {
         FXMLLoader sidebarLoader = new FXMLLoader(ViewManager.class.getResource("/org/example/progettofinale_client/sidebar-view.fxml"));
         FXMLLoader centerLoader = new FXMLLoader(ViewManager.class.getResource("/org/example/progettofinale_client/products-view.fxml"));
         centerLoader.setController(new ProductsController(ProductsVM));
@@ -97,7 +114,14 @@ public class ViewManager extends Application {
         primaryStage.setTitle("Products");
     }
 
-    private void myOrdersScreen(Stage primaryStage, Consumer<Screen> setScreen, MyOrdersViewModel ordersVM) throws Exception {
+    /**
+     * Loads the my orders screen into the primary stage.
+     * @param primaryStage the main stage of the application
+     * @param setScreen a function to change the current screen to one of the {@link Screen} enum values
+     * @param ordersVM the ViewModel for the my orders screen
+     * @throws IOException if the FXML file cannot be loaded
+    **/
+    private void myOrdersScreen(Stage primaryStage, Consumer<Screen> setScreen, MyOrdersViewModel ordersVM) throws IOException {
         FXMLLoader sidebarLoader = new FXMLLoader(ViewManager.class.getResource("/org/example/progettofinale_client/sidebar-view.fxml"));
         FXMLLoader centerLoader = new FXMLLoader(ViewManager.class.getResource("/org/example/progettofinale_client/products-view.fxml"));
         centerLoader.setController(new MyOrdersController(ordersVM));
@@ -112,7 +136,14 @@ public class ViewManager extends Application {
         primaryStage.setTitle("My Orders");
     }
 
-    private void addProductScreen(Stage primaryStage, Consumer<Screen> setScreen, AddProductViewModel addProductVM) throws Exception {
+    /**
+     * Loads the add product screen into the primary stage.
+     * @param primaryStage the main stage of the application
+     * @param setScreen a function to change the current screen to one of the {@link Screen} enum values
+     * @param addProductVM the ViewModel for the add product screen
+     * @throws IOException if the FXML file cannot be loaded
+     **/
+    private void addProductScreen(Stage primaryStage, Consumer<Screen> setScreen, AddProductViewModel addProductVM) throws IOException {
         FXMLLoader sidebarLoader = new FXMLLoader(ViewManager.class.getResource("/org/example/progettofinale_client/sidebar-view.fxml"));
         FXMLLoader centerLoader = new FXMLLoader(ViewManager.class.getResource("/org/example/progettofinale_client/addProduct-view.fxml"));
         centerLoader.setController(new AddProductController(addProductVM));

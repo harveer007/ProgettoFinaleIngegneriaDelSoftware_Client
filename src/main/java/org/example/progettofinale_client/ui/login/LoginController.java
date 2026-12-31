@@ -8,7 +8,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
-
+/**
+ * Controller class for the login view. It handles user interactions and binds UI components to the LoginViewModel.
+**/
 public class LoginController {
     @FXML
     private TextField usernameField;
@@ -18,13 +20,19 @@ public class LoginController {
     private Button loginButton;
     @FXML
     private Label errorLabel;
-    private LoginViewModel loginVM;
-    private StringProperty username = new SimpleStringProperty();
+    private final LoginViewModel loginVM;
 
-    public LoginController(LoginViewModel loginVM, StringProperty username) {
+    /**
+     * Constructs a LoginController with the specified LoginViewModel.
+     * @param loginVM the view model for the login view
+    **/
+    public LoginController(LoginViewModel loginVM) {
         this.loginVM = loginVM;
-        this.username = username;
     }
+    /**
+     * Initializes the controller by binding UI components to the properties in the LoginViewModel.
+     * This method is called automatically after the FXML file has been loaded.
+    **/
     @FXML
     public void initialize() {
         usernameField.textProperty().bindBidirectional(loginVM.usernameFieldProperty());
@@ -35,6 +43,9 @@ public class LoginController {
         loginButton.disableProperty().bind(loginVM.getLoginUiState().LoginButtonDisabled());
     }
 
+    /**
+     * Handles the login button click event. The business logic for login is handled in the LoginViewModel.
+    **/
     @FXML
     protected void onLogin() {
         loginVM.onLogin();

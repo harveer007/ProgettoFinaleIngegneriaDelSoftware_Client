@@ -9,6 +9,10 @@ import org.example.progettofinale_client.network.Network;
 import org.example.progettofinale_client.network.Product;
 import org.example.progettofinale_client.network.ServerResponse;
 
+/**
+ * Contains the ui logic state for the Add Product view.
+ * Contains the logic for adding a product. It validates the input fields and communicates with the server to add the product.
+**/
 public class AddProductViewModel {
     private final StringProperty productName = new SimpleStringProperty();
     private final StringProperty productPrice = new SimpleStringProperty();
@@ -16,24 +20,46 @@ public class AddProductViewModel {
     private final StringProperty errorMessage = new SimpleStringProperty();
     private final BooleanProperty addProductButtonDisabled = new SimpleBooleanProperty(false);
 
+    /**
+     * Getter for the product name property.
+     * @return {@link #productName}
+    **/
     public StringProperty productNameProperty() {
         return productName;
     }
 
+    /**
+     * Getter for the stock property.
+     * @return {@link #stock}
+    **/
     public StringProperty stockProperty() {
         return stock;
     }
 
+    /**
+     * Getter for the product price property.
+     * @return {@link #productPrice}
+    **/
     public StringProperty productPriceProperty() {
         return productPrice;
     }
 
+    /**
+     * Getter for the error message property.
+     * @return {@link #errorMessage}
+    **/
     public StringProperty errorMessageProperty() {
         return errorMessage;
     }
-
+    /**
+     * Getter for the add product button disabled property.
+     * @return {@link #addProductButtonDisabled}
+    **/
     public BooleanProperty addProductButtonDisabledProperty() { return addProductButtonDisabled; }
 
+    /**
+     * Function used to add a new product. It validates the input fields and modifies the error message property accordingly.
+    **/
     public void addProduct() {
         String name = productName.get();
         int price;
@@ -64,10 +90,6 @@ public class AddProductViewModel {
             return;
         }
 
-        if (name == null || name.isEmpty()) {
-            errorMessage.set("Product name Error");
-            return;
-        }
         if (price <= 0) {
             errorMessage.set("Product price must be greater than 0");
             return;

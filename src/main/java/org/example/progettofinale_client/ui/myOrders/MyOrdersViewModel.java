@@ -9,10 +9,25 @@ import java.io.IOException;
 import java.util.List;
 import java.util.function.Consumer;
 
+/**
+ * ViewModel class for the MyOrders view.
+ * It fetches the list of purchased products from the server and provides a method to return a product.
+**/
 public class MyOrdersViewModel {
+    /**
+     * Loads the list of purchased products from the server.
+     * @return A {@link ServerResponse} containing a list of purchased products or an error message.
+     * @throws IOException If there is an issue with the network request.
+    **/
     public ServerResponse<List<Product>> loadOrders() throws IOException {
         return Network.getInstance().getOrders();
     }
+
+    /**
+     * Returns a product to the server.
+     * @param product The product to be returned.
+     * @param showMessage callback function to display messages to the user provided by {@link MyOrdersCardController#showMessage(String)}.
+    **/
     public void onReturn(Product product, Consumer<String> showMessage){
         Task<ServerResponse<String>> task = new Task<ServerResponse<String>>() {
             @Override

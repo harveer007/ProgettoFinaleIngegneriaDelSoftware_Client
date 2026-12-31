@@ -11,6 +11,9 @@ import org.example.progettofinale_client.network.ServerResponse;
 
 import java.util.List;
 
+/**
+ * Controller for the products view. It interacts with user actions while delegating business logic to the ProductsViewModel.
+**/
 public class ProductsController {
     @FXML
     private Label titleLabel;
@@ -21,11 +24,19 @@ public class ProductsController {
     @FXML
     private Button refreshButton;
 
+    /**
+     * Initializes the controller by loading products when the view is first displayed.
+     * it calls {@link #loadProducts()} to fetch and display the products.
+    **/
     @FXML
     public void initialize() {
         loadProducts();
     }
 
+    /**
+     * Function called when the refresh button is pressed.
+     * it calls {@link #loadProducts()} to fetch and display the products again.
+    **/
     @FXML
     public void onRefresh() {
         refreshButton.setDisable(true);
@@ -34,10 +45,18 @@ public class ProductsController {
 
     private final ProductsViewModel productsVM;
 
+    /**
+     * Constructs a ProductsController with the specified ProductsViewModel.
+     * @param productsVM the view model that handles business logic for product operations
+    **/
     public ProductsController(ProductsViewModel productsVM) {
         this.productsVM = productsVM;
     }
 
+    /**
+     * Loads products from the server using {@link ProductsViewModel#loadProducts()} method.
+     * It also adds each product to the productsVBox by creating a ProductCardController for each product.
+    **/
     public void loadProducts() {
         productsVBox.getChildren().clear();
         Task<ServerResponse<List<Product>>> task = new Task<ServerResponse<List<Product>>>() {

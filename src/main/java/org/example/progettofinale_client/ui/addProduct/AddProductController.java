@@ -5,6 +5,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
+/**
+ * Controller class for the Add Product view.
+ * It uses the AddProductViewModel to handle the logic of adding a product.
+**/
 public class AddProductController {
     @FXML
     private TextField nameField;
@@ -17,12 +21,22 @@ public class AddProductController {
     @FXML
     private Button addButton;
 
+    /**
+     * The ViewModel for the Add Product view.
+    **/
     private final AddProductViewModel addProductVM;
 
+    /**
+     * Constructor for the AddProductController.
+     * @param addProductVM The ViewModel for the Add Product view.
+    **/
     public AddProductController(AddProductViewModel addProductVM) {
         this.addProductVM = addProductVM;
     }
 
+    /**
+     * It binds the Ui elements to the ViewModel properties
+    **/
     @FXML
     public void initialize(){
         nameField.textProperty().bindBidirectional(addProductVM.productNameProperty());
@@ -42,6 +56,9 @@ public class AddProductController {
         });
     }
 
+    /**
+     * Function called when the user clicks the Add Product button.
+    **/
     @FXML
     public void onAddProduct(){
         addProductVM.addProduct();
